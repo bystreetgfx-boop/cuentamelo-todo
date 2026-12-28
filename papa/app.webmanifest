@@ -1,0 +1,22 @@
+{
+    "name":  "Papá, cuéntamelo todo",
+    "short_name":  "Papá",
+    "lang":  "es",
+    "start_url":  "./",
+    "scope":  "./",
+    "display":  "standalone",
+    "background_color":  "#12705a",
+    "theme_color":  "#12705a",
+    "icons":  [
+                  {
+                      "type":  "image/png",
+                      "sizes":  "192x192",
+                      "src":  "../img/papa-192.png"
+                  },
+                  {
+                      "type":  "image/png",
+                      "sizes":  "512x512",
+                      "src":  "../img/papa-512.png"
+                  }
+              ]
+}
