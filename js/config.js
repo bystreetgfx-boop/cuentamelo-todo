@@ -10,8 +10,7 @@ export const CONFIG = {
     nombre: 'Mamá',
     titulo: 'Mamá, cuéntamelo todo',
     dedicatoria: [
-      'Te conozco de toda la vida, pero solo de la mía. De la tuya, de la de antes y de la de dentro, sé bastante menos de lo que me gustaría.',
-      'Este libro está en blanco porque esa parte te toca contarla a ti. No hay prisa, no hay orden y no hay respuestas mal dadas. Escribe como hablas.',
+      'Me encantaría haber puesto una dedicatoria dedicada, pero como soy muy vago, este es el mensaje que hay de dedicatoria.',
     ],
   },
 
@@ -19,8 +18,7 @@ export const CONFIG = {
     nombre: 'Papá',
     titulo: 'Papá, cuéntamelo todo',
     dedicatoria: [
-      'Hay cosas que nunca te he preguntado. Unas por vergüenza y otras porque parecía que ya habría tiempo. Las he juntado todas aquí.',
-      'Contesta cuando quieras, en el orden que quieras y con las palabras que te salgan. Me interesa todo, también lo que a ti te parezca que no tiene importancia.',
+      'Me encantaría haber puesto una dedicatoria dedicada, pero como soy muy vago, este es el mensaje que hay de dedicatoria.',
     ],
   },
 };
