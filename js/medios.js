@@ -6,9 +6,9 @@ export const hayGrabadora = !!(navigator.mediaDevices?.getUserMedia && window.Me
 
 const MOTIVOS = {
   'not-allowed': 'El navegador no tiene permiso para usar el micrófono. Actívalo en el candado que hay junto a la dirección.',
-  'service-not-allowed': 'Este navegador no permite dictar. Puedes usar el micrófono del teclado.',
+  'service-not-allowed': 'En este navegador no funciona el dictado. Toca «Grabar mi voz», aquí debajo, y lo cuentas igual.',
   'audio-capture': 'No se encuentra ningún micrófono.',
-  network: 'Para dictar hace falta conexión a internet.',
+  network: 'En este navegador no funciona el dictado. Toca «Grabar mi voz», aquí debajo, y lo cuentas igual.',
 };
 
 /** Escribe en el campo lo que se va diciendo. Devuelve la función que lo para. */
