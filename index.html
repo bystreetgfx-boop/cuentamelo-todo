@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Cuéntamelo todo</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Dos libros en blanco, llenos de preguntas: uno para mamá y otro para papá.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="img/mama-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Caprasimo&display=swap">
+<style>
+  * { box-sizing: border-box; margin: 0; min-width: 0; }
+  html, body { height: 100%; }
+  body { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr auto; font: 18px/1.5 "Atkinson Hyperlegible", Verdana, sans-serif; color: #fff; background: #3346b8; }
+  h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  section { display: grid; place-content: center; justify-items: center; gap: 30px; padding: 40px 20px; perspective: 1400px; }
+  #mama { background: #3346b8; } #papa { background: #12705a; }
+  a { color: inherit; text-decoration: none; }
+  .libro { display: block; width: min(34vw, 46vh, 380px); aspect-ratio: 1/1.4; position: relative; transform-style: preserve-3d; transform: rotateY(24deg) rotateX(4deg); transition: transform .6s cubic-bezier(.2, .9, .3, 1.2); }
+  #papa .libro { transform: rotateY(-24deg) rotateX(4deg); }
+  .libro:hover, .libro:focus-visible, #papa .libro:hover, #papa .libro:focus-visible { transform: rotateY(0) rotateX(0) translateY(-10px); }
+  canvas { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 3px; box-shadow: 0 30px 50px rgba(0, 0, 30, .35); }
+  .hojas { position: absolute; top: 1%; bottom: 1%; width: 34px; background: repeating-linear-gradient(90deg, #fbf6ea 0 2px, #dfd3b9 2px 3px); }
+  #mama .hojas { left: 0; transform-origin: left; transform: rotateY(90deg); }
+  #papa .hojas { right: 0; transform-origin: right; transform: rotateY(-90deg); }
+  .pie { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+  .pie a, .pie button { font: 700 18px/1.2 inherit; font-family: inherit; min-height: 50px; padding: 13px 22px; border-radius: 7px; border: 0; cursor: pointer; display: inline-flex; align-items: center; }
+  .pie a { background: #f7c52f; color: #20264a; } #papa .pie a { background: #f28a35; color: #12261f; }
+  .pie button { background: none; color: #fff; box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .55); }
+  .pie button:hover { box-shadow: inset 0 0 0 2px #fff; }
+  nav { grid-column: 1 / -1; background: #fffefa; color: #262b4d; display: flex; justify-content: center; padding: 14px 20px; }
+  nav a { font-weight: 700; min-height: 48px; display: flex; align-items: center; text-align: center; text-decoration: underline; text-underline-offset: 4px; }
+  nav a:focus-visible { outline-color: #3346b8; }
+  :focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+  @media (max-width: 700px) { body { grid-template-columns: 1fr; grid-template-rows: none; height: auto; } section { min-height: 50svh; padding: 34px 20px; } .libro { width: min(52vw, 250px); } }
+  @media (prefers-reduced-motion: reduce) { .libro { transition: none; } }
+</style>
+</head>
+<body>
+<h1>Cuéntamelo todo</h1>
+<section id="mama">
+  <a class="libro" href="mama/" aria-label="Abrir el libro de mamá"><span class="hojas"></span><canvas></canvas></a>
+  <div class="pie"><a href="mama/">Abrir el de mamá</a><button data-libro="mama">Copiar enlace para mandarlo</button></div>
+</section>
+<section id="papa">
+  <a class="libro" href="papa/" aria-label="Abrir el libro de papá"><span class="hojas"></span><canvas></canvas></a>
+  <div class="pie"><a href="papa/">Abrir el de papá</a><button data-libro="papa">Copiar enlace para mandarlo</button></div>
+</section>
+<nav><a href="leer/">Leer los libros que me han mandado</a></nav>
+<script type="module">
+  import { CONFIG } from './js/config.js';
+  import { PALETAS, dibujarPortada } from './js/baldosas.js';
+  await Promise.race([document.fonts.load('40px Caprasimo', 'Má'), new Promise((ok) => setTimeout(ok, 2500))]);
+  for (const l of ['mama', 'papa']) {
+    const c = document.querySelector(`#${l} canvas`), p = dibujarPortada(CONFIG[l].titulo, PALETAS[l], 900);
+    c.width = p.width; c.height = p.height;
+    c.getContext('2d').drawImage(p, 0, 0);
+  }
+  document.querySelectorAll('button').forEach((b) => b.onclick = async () => {
+    const url = new URL(b.dataset.libro + '/', location.href).href;
+    try { await navigator.clipboard.writeText(url); b.textContent = 'Enlace copiado'; } catch { b.textContent = url; }
+  });
+</script>
+</body>
+</html>
