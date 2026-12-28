@@ -1,0 +1,22 @@
+{
+    "name":  "Mamá, cuéntamelo todo",
+    "short_name":  "Mamá",
+    "lang":  "es",
+    "start_url":  "./",
+    "scope":  "./",
+    "display":  "standalone",
+    "background_color":  "#3346b8",
+    "theme_color":  "#3346b8",
+    "icons":  [
+                  {
+                      "type":  "image/png",
+                      "sizes":  "192x192",
+                      "src":  "../img/mama-192.png"
+                  },
+                  {
+                      "type":  "image/png",
+                      "sizes":  "512x512",
+                      "src":  "../img/mama-512.png"
+                  }
+              ]
+}
